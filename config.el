@@ -75,3 +75,24 @@
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
 
+;; 在 ~/.doom.d/config.el 中添加
+
+(use-package! cdlatex
+  :config
+  ;; 清空原有环境列表并重新定义（更彻底）
+  (setq cdlatex-env-alist
+        '(("bmatrix" "\\begin{bmatrix}\n?\n\\end{bmatrix}" nil)
+          ("pmatrix" "\\begin{pmatrix}\n?\n\\end{pmatrix}" nil)
+          ("vmatrix" "\\begin{vmatrix}\n?\n\\end{vmatrix}" nil)
+          ("Vmatrix" "\\begin{Vmatrix}\n?\n\\end{Vmatrix}" nil)
+          ("Bmatrix" "\\begin{Bmatrix}\n?\n\\end{Bmatrix}" nil)))
+
+  ;; 完全替换命令列表
+  (setq cdlatex-command-alist
+        (append
+         '(
+           ("bmat" "Insert bmatrix" "" cdlatex-environment ("bmatrix") t nil)
+           ("pmat" "Insert pmatrix" "" cdlatex-environment ("pmatrix") t nil)
+           ("vmat" "Insert vmatrix" "" cdlatex-environment ("vmatrix") t nil))
+         cdlatex-command-alist)))
+
