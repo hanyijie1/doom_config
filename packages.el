@@ -52,3 +52,7 @@
 ;; (unpin! pinned-package another-pinned-package)
 ;; ...Or *all* packages (NOT RECOMMENDED; will likely break things)
 ;; (unpin! t)
+
+;; pyim package
+(package! pyim)
+(package! pyim-basedict) ; 基础词库（可选但推荐）

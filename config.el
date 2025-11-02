@@ -75,8 +75,7 @@
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
 
-;; 在 ~/.doom.d/config.el 中添加
-
+;; cdlatex self-definition
 (use-package! cdlatex
   :config
   ;; 清空原有环境列表并重新定义（更彻底）
@@ -96,3 +95,11 @@
            ("vmat" "Insert vmatrix" "" cdlatex-environment ("vmatrix") t nil))
          cdlatex-command-alist)))
 
+;; pyim definition
+;; 最小化配置：只设置默认输入法和拼音方案
+(setq default-input-method "pyim")
+(setq pyim-default-scheme 'quanpin)
+
+;; 启用基础词库
+(require 'pyim-basedict)
+(pyim-basedict-enable)
